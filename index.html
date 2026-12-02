@@ -1,4 +1,269 @@
 ---
-layout: home
-author_profile: true
+layout: null
+permalink: /
 ---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyeongjun Kang · XR · HCI · Digital Twin</title>
+<meta name="description" content="XR 인터랙션과 디지털 트윈을 연구·개발하는 강형준의 포트폴리오">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{--bg:#07070b;--card:rgba(255,255,255,.035);--line:rgba(255,255,255,.09);--text:#ececf1;--muted:#9a9aab;--a1:#6366f1;--a2:#06b6d4;--a3:#a855f7}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+/* background: dot grid + aurora */
+.bg-dots{position:fixed;inset:0;z-index:-2;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 30%,transparent 80%)}
+.aurora{position:absolute;inset:-20% -10% auto;height:820px;z-index:-1;filter:blur(90px);opacity:.55;pointer-events:none}
+.aurora span{position:absolute;border-radius:50%;animation:float 18s ease-in-out infinite}
+.aurora span:nth-child(1){width:520px;height:520px;left:8%;top:10%;background:var(--a1)}
+.aurora span:nth-child(2){width:460px;height:460px;right:6%;top:0;background:var(--a2);animation-delay:-6s}
+.aurora span:nth-child(3){width:380px;height:380px;left:40%;top:30%;background:var(--a3);animation-delay:-12s;opacity:.7}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,-40px) scale(1.1)}66%{transform:translate(-50px,30px) scale(.92)}}
+/* nav */
+nav{position:sticky;top:14px;z-index:50;margin:14px auto 0;width:min(1080px,calc(100% - 32px));display:flex;align-items:center;justify-content:space-between;padding:10px 14px 10px 20px;border:1px solid var(--line);border-radius:999px;background:rgba(10,10,16,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav .logo{font-weight:800;letter-spacing:-.02em}
+nav .logo b{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav ul{display:flex;gap:4px;list-style:none}
+nav ul a{display:block;padding:6px 14px;border-radius:999px;font-size:14px;color:var(--muted);transition:.2s}
+nav ul a:hover{color:var(--text);background:rgba(255,255,255,.06)}
+/* hero */
+.hero{position:relative;padding:120px 0 80px;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--muted);background:var(--card);position:relative;overflow:hidden}
+.pill i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.hero h1{font-size:clamp(44px,8vw,88px);line-height:1.02;letter-spacing:-.045em;font-weight:800;margin:26px 0 18px}
+.hero h1 .word{display:inline-block;opacity:0;filter:blur(12px);transform:translateY(18px);animation:blurIn .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes blurIn{to{opacity:1;filter:blur(0);transform:none}}
+.grad{background:linear-gradient(90deg,#a5b4fc,#67e8f9,#c4b5fd,#a5b4fc);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pan 8s linear infinite}
+@keyframes pan{to{background-position:300% 0}}
+.hero p.sub{max-width:620px;margin:0 auto;color:var(--muted);font-size:clamp(16px,2vw,19px)}
+.rotator{display:inline-block;color:var(--text);font-weight:600;min-width:1ch;border-right:2px solid var(--a2);padding-right:3px;animation:caret 1s step-end infinite}
+@keyframes caret{50%{border-color:transparent}}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:600;font-size:15px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{color:#fff;background:linear-gradient(135deg,var(--a1),#4f46e5);overflow:hidden;box-shadow:0 8px 30px -8px rgba(99,102,241,.7)}
+.btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-100%);animation:shimmer 3s infinite}
+@keyframes shimmer{60%,100%{transform:translateX(100%)}}
+.btn-ghost{border:1px solid var(--line);background:var(--card)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.25)}
+/* marquee */
+.marquee{margin:70px 0 0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.track{display:flex;gap:14px;width:max-content;animation:scroll 40s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track span{padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--muted);white-space:nowrap;background:var(--card)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:90px 0}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--a2)}
+h2{font-size:clamp(30px,4.5vw,44px);letter-spacing:-.035em;line-height:1.15;margin:10px 0 14px;font-weight:800}
+.lead{color:var(--muted);max-width:620px;margin-bottom:44px}
+/* cards with spotlight + border glow */
+.card{position:relative;border:1px solid var(--line);border-radius:20px;background:var(--card);padding:28px;overflow:hidden;transition:border-color .3s,transform .3s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--x,50%) var(--y,50%),rgba(99,102,241,.16),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card:hover{border-color:rgba(129,140,248,.4);transform:translateY(-3px)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(99,102,241,.15);color:#a5b4fc;margin-right:6px}
+.tag.c{background:rgba(6,182,212,.13);color:#67e8f9}
+.tag.p{background:rgba(168,85,247,.13);color:#d8b4fe}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.bento .feat{grid-column:span 6;padding:36px;background:linear-gradient(180deg,rgba(99,102,241,.08),rgba(255,255,255,.02))}
+.bento .half{grid-column:span 3}
+.card h3{font-size:20px;letter-spacing:-.02em;line-height:1.35;margin:14px 0 10px}
+.feat h3{font-size:clamp(22px,3vw,28px)}
+.card p{color:var(--muted);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:18px;background:rgba(0,0,0,.25)}
+.stat b{display:block;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.03em}
+.stat small{color:var(--muted);font-size:13px}
+.beam{position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang),transparent 70%,var(--a2),var(--a1),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;pointer-events:none}
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spin{to{--ang:360deg}}
+/* projects */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.emoji{width:46px;height:46px;display:grid;place-items:center;font-size:22px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.period{font-size:12px;color:var(--muted);margin-top:14px;display:block}
+/* timeline */
+.tl{position:relative;padding-left:28px}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--a1),var(--a2),transparent)}
+.tl li{list-style:none;position:relative;margin-bottom:30px}
+.tl li::before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--a2)}
+.tl li.now::before{background:var(--a2);box-shadow:0 0 14px var(--a2)}
+.tl time{font-size:13px;color:var(--a2);font-weight:600}
+.tl h4{font-size:18px;margin:2px 0}
+.tl p{color:var(--muted);font-size:15px}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+/* posts */
+.posts a{display:flex;justify-content:space-between;gap:16px;padding:18px 4px;border-bottom:1px solid var(--line);transition:.2s}
+.posts a:hover{padding-left:12px;color:#a5b4fc}
+.posts time{color:var(--muted);font-size:14px;white-space:nowrap}
+/* contact */
+.contact{text-align:center;padding:70px 28px;border-radius:28px}
+.contact h2{font-size:clamp(30px,5vw,52px)}
+footer{padding:40px 0 60px;text-align:center;color:var(--muted);font-size:13px}
+/* reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:860px){.grid3{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.bento .half{grid-column:span 6}}
+@media (max-width:600px){nav ul a{padding:6px 9px;font-size:13px}nav ul li.hide{display:none}.grid3{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.hero{padding:90px 0 50px}section{padding:70px 0}.posts a{flex-direction:column;gap:2px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero h1 .word,.reveal{opacity:1;filter:none;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg-dots"></div>
+
+<nav>
+  <a class="logo" href="/">HJ<b>.</b>Kang</a>
+  <ul>
+    <li class="hide"><a href="#research">Research</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li class="hide"><a href="#about">About</a></li>
+    <li><a href="/year-archive/">Blog</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="aurora"><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <span class="pill"><i></i>포항테크노파크 AI융합산업팀 재직 중</span>
+    <h1><span class="word">Designing</span> <span class="word">how</span> <span class="word">people</span><br><span class="word grad">touch</span> <span class="word grad">XR.</span></h1>
+    <p class="sub">안녕하세요, 강형준입니다. <span class="rotator" id="rot"></span><br>사람이 XR 공간에서 더 편하게 상호작용하는 방법을 연구하고, 산업 데이터를 디지털 트윈으로 보여줍니다.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#research">연구 보기 →</a>
+      <a class="btn btn-ghost" href="https://github.com/Facical">GitHub</a>
+      <a class="btn btn-ghost" href="mailto:joh0816@gmail.com">Email</a>
+    </div>
+  </div>
+  <div class="marquee">
+    <div class="track">
+      <span>Apple Vision Pro</span><span>visionOS</span><span>Gaze Interaction</span><span>Mixed Reality</span><span>HCI</span><span>User Study</span><span>Digital Twin</span><span>3D Gaussian Splatting</span><span>Smart Glasses</span><span>Data Visualization</span><span>Unity</span><span>Swift</span>
+      <span>Apple Vision Pro</span><span>visionOS</span><span>Gaze Interaction</span><span>Mixed Reality</span><span>HCI</span><span>User Study</span><span>Digital Twin</span><span>3D Gaussian Splatting</span><span>Smart Glasses</span><span>Data Visualization</span><span>Unity</span><span>Swift</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="research">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Research</span>
+      <h2>Publications</h2>
+      <p class="lead">사용자의 자세와 환경에 맞춘 XR 인터페이스를 설계하고, 사용자 실험으로 검증합니다.</p>
+    </div>
+    <div class="bento">
+      <article class="card feat reveal">
+        <div class="beam"></div>
+        <span class="tag">IEEE ISMAR 2026</span><span class="tag c">1st Author</span>
+        <h3>Phonaze: Gaze-Hover with Torso-Supported Phone Confirmation for Ergonomic Interaction in Supine Mixed Reality</h3>
+        <p>누워서 MR 헤드셋을 쓰면 팔이 금방 지칩니다. 헤드셋 시선으로 대상을 가리키고, 몸 위에 올려둔 스마트폰을 터치해 선택을 확정하는 기법을 제안했습니다. Apple Vision Pro에서 18명과 실험했습니다.</p>
+        <div class="stats">
+          <div class="stat"><b><span class="count" data-to="31">0</span>%</b><small>선택 시간 감소 (vs 직접 터치)</small></div>
+          <div class="stat"><b><span class="count" data-to="75">0</span>%</b><small>주관적 팔 피로 감소</small></div>
+          <div class="stat"><b><span class="count" data-to="85.2" data-dec="1">0</span></b><small>SUS 사용성 점수</small></div>
+        </div>
+      </article>
+      <article class="card half reveal">
+        <span class="tag p">KCI 2026</span><span class="tag">Co-author</span>
+        <h3>XR 스마트글래스 재관측을 통한 3DGS 디지털 트윈 정밀화 파이프라인</h3>
+        <p>스마트글래스로 추가 촬영한 영상으로 3D Gaussian Splatting 모델을 갱신해, 신규 시점 PSNR을 19–20dB에서 30dB 이상으로 높였습니다.</p>
+      </article>
+      <article class="card half reveal">
+        <span class="tag c">ACM VRST 2025</span><span class="tag">Co-author</span>
+        <h3>Trade-offs in Virtual Grasping: Interaction Fidelity and Object Affordance</h3>
+        <p>컨트롤러, 핀치, 실제 잡기 제스처를 객체 형태·크기별로 비교해, 작업에 맞는 VR 잡기 방식의 선택 기준을 제시했습니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Projects</span>
+      <h2>현장으로 간 연구</h2>
+      <p class="lead">대학 연구실 참여연구원으로 정부·산학 과제 10여 건에서 개발과 보고 실무를 맡았습니다.</p>
+    </div>
+    <div class="grid3">
+      <article class="card reveal"><div class="emoji">🏭</div><h3>초거대 AI 융합 플랫폼 실증</h3><p>방산품 설계·유지보수 서비스 실증 기능 개발, 감리 대응과 주관기관 협의</p><span class="period">2024.08 – 2026.12</span></article>
+      <article class="card reveal"><div class="emoji">🔋</div><h3>ESS 디지털 트윈</h3><p>Apple Vision Pro로 랙·모듈·셀 단위 전압과 온도를 시각화</p><span class="period">2025.04 – 2025.12</span></article>
+      <article class="card reveal"><div class="emoji">🔥</div><h3>다중 사용자 VR 화재현장 재구성</h3><p>화재 수사 지원을 위한 가상환경 개발과 보고</p><span class="period">2025.06 – 2026.12</span></article>
+      <article class="card reveal"><div class="emoji">🗺️</div><h3>XR 기반 전장상황도</h3><p>공간정보를 XR 환경에서 확인하고 활용하는 기능 개발</p><span class="period">2026.07 – 2026.10</span></article>
+      <article class="card reveal"><div class="emoji">📡</div><h3>관제 데이터 시각화</h3><p>설비 상태를 3D 화면과 데이터 패널로 보여주는 웹 관제</p><span class="period">2026.03 – 2026.10</span></article>
+      <article class="card reveal"><div class="emoji">👓</div><h3>AI 스마트글래스 제조·물류</h3><p>가상 인터페이스와 디지털 트윈을 연계한 통합 운영기술</p><span class="period">2026.04 – 2026.08</span></article>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap two">
+    <div class="reveal">
+      <span class="eyebrow">About</span>
+      <h2>Experience</h2>
+      <ul class="tl">
+        <li class="now"><time>2026.12 – 현재</time><h4>포항테크노파크 AI융합산업팀</h4><p>사원</p></li>
+        <li><time>2024.08 – 2026</time><h4>대학 연구실 참여연구원</h4><p>XR·디지털 트윈 과제 개발, 감리 대응, 보고서·발표자료 작성</p></li>
+        <li><time>2023.03 – 2026.08</time><h4>컴퓨터공학부 소프트웨어전공</h4><p>공학사</p></li>
+        <li><time>2026.07</time><h4>🏆 한국디지털콘텐츠학회 대학생논문경진대회</h4><p>동상</p></li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Writing</span>
+      <h2>Latest posts</h2>
+      <div class="posts">
+        {% for post in site.posts limit:4 %}
+        <a href="{{ post.url | relative_url }}"><span>{{ post.title }}</span><time>{{ post.date | date: "%Y.%m.%d" }}</time></a>
+        {% endfor %}
+        <a href="/year-archive/"><span>모든 글 보기 →</span><time></time></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="card contact reveal">
+      <div class="beam"></div>
+      <span class="eyebrow">Contact</span>
+      <h2>함께 이야기해요</h2>
+      <p class="lead" style="margin:0 auto 30px">XR, 디지털 트윈, 산업 AI 관련 협업이나 질문이라면 언제든 환영합니다.</p>
+      <div class="cta" style="margin-top:0">
+        <a class="btn btn-primary" href="mailto:joh0816@gmail.com">메일 보내기</a>
+        <a class="btn btn-ghost" href="https://github.com/Facical">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© {{ site.time | date: "%Y" }} 강형준 Hyeongjun Kang · Built with Jekyll</footer>
+
+<script>
+(function(){
+  // staggered blur-in for hero words
+  document.querySelectorAll('.hero h1 .word').forEach(function(w,i){w.style.animationDelay=(0.12*i+0.1)+'s'});
+  // typing rotator
+  var words=['XR 인터랙션','HCI 연구','디지털 트윈','Vision Pro 개발'],el=document.getElementById('rot'),wi=0,ci=0,del=false;
+  function tick(){var w=words[wi];el.textContent=w.slice(0,ci);
+    if(!del&&ci<w.length){ci++;setTimeout(tick,90)}else if(!del){del=true;setTimeout(tick,1600)}
+    else if(ci>0){ci--;setTimeout(tick,45)}else{del=false;wi=(wi+1)%words.length;setTimeout(tick,300)}}
+  tick();
+  // spotlight follow
+  document.querySelectorAll('.card').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')})});
+  // number ticker
+  function count(n){var to=parseFloat(n.dataset.to),d=+(n.dataset.dec||0),t0=null;
+    function step(t){t0=t0||t;var p=Math.min((t-t0)/1400,1),e=1-Math.pow(1-p,3);n.textContent=(to*e).toFixed(d);if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step)}
+  // scroll reveal
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.count').forEach(count);io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(function(r,i){r.style.transitionDelay=((i%3)*0.08)+'s';io.observe(r)});
+})();
+</script>
+</body>
+</html>
